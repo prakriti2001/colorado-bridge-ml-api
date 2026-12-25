@@ -1,0 +1,16 @@
+LOWEST_RATING,in_primary_queue,records,declines
+0,False,2,0
+1,False,1,0
+1,True,1,0
+2,False,3,0
+3,False,45,0
+4,False,356,0
+5,False,1585,29
+5,True,91,6
+6,False,3634,5
+6,True,3,0
+7,False,1170,94
+7,True,1683,218
+8,False,312,9
+8,True,5,0
+9,False,22,0

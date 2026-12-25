@@ -1,0 +1,29 @@
+field,role,handling
+LOWEST_RATING,current-year numeric predictor,median imputation; missingness indicator; logistic scaling
+DECK_COND_058,current-year numeric predictor,median imputation; missingness indicator; logistic scaling
+SUPERSTRUCTURE_COND_059,current-year numeric predictor,median imputation; missingness indicator; logistic scaling
+SUBSTRUCTURE_COND_060,current-year numeric predictor,median imputation; missingness indicator; logistic scaling
+CULVERT_COND_062,current-year numeric predictor,median imputation; missingness indicator; logistic scaling
+age,current-year numeric predictor,median imputation; missingness indicator; logistic scaling
+reconstruction_age,current-year numeric predictor,median imputation; missingness indicator; logistic scaling
+log_adt,current-year numeric predictor,median imputation; missingness indicator; logistic scaling
+PERCENT_ADT_TRUCK_109,current-year numeric predictor,median imputation; missingness indicator; logistic scaling
+STRUCTURE_LEN_MT_049,current-year numeric predictor,median imputation; missingness indicator; logistic scaling
+DECK_AREA,current-year numeric predictor,median imputation; missingness indicator; logistic scaling
+INSPECT_FREQ_MONTHS_091,current-year numeric predictor,median imputation; missingness indicator; logistic scaling
+BRIDGE_CONDITION,current-year categorical predictor,one-hot encoding; unknown categories ignored
+HIGHWAY_DISTRICT_002,current-year categorical predictor,one-hot encoding; unknown categories ignored
+OWNER_022,current-year categorical predictor,one-hot encoding; unknown categories ignored
+FUNCTIONAL_CLASS_026,current-year categorical predictor,one-hot encoding; unknown categories ignored
+STRUCTURE_KIND_043A,current-year categorical predictor,one-hot encoding; unknown categories ignored
+STRUCTURE_TYPE_043B,current-year categorical predictor,one-hot encoding; unknown categories ignored
+WATERWAY_EVAL_071,current-year categorical predictor,one-hot encoding; unknown categories ignored
+SCOUR_CRITICAL_113,current-year categorical predictor,one-hot encoding; unknown categories ignored
+age,derived,inventory year minus valid construction year
+reconstruction_age,derived,inventory year minus valid nonzero reconstruction year
+log_adt,derived,log1p of nonnegative current traffic
+STRUCTURE_NUMBER_008,excluded from predictors,linkage/split/outcome only
+year,excluded from predictors,linkage/split/outcome only
+target,excluded from predictors,linkage/split/outcome only
+BRIDGE_CONDITION_next,excluded from predictors,linkage/split/outcome only
+LOWEST_RATING_next,excluded from predictors,linkage/split/outcome only

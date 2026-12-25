@@ -1,0 +1,13 @@
+{
+  "annual_unique_ids": true,
+  "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "all_records_current_predictors_only": true,
+  "same_inspection_date_share_final": 0.48210479075507684
+}

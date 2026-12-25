@@ -1,0 +1,11 @@
+{
+  "requests": 200,
+  "warmup_requests": 20,
+  "concurrency": 1,
+  "records_per_request": 1,
+  "p50_ms": 13.183,
+  "p95_ms": 19.569,
+  "platform": "Linux",
+  "python": "3.12.16",
+  "scope": "HTTP request through JSON response, including validation, features, and model inference"
+}

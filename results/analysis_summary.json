@@ -1,0 +1,121 @@
+{
+  "2023-2024 reconstructed validation Logistic": {
+    "auc": 0.7889386795531657,
+    "ap": 0.06992274098174736,
+    "brier": 0.16786032210698448
+  },
+  "2023-2024 reconstructed validation Random forest": {
+    "auc": 0.7884013794756711,
+    "ap": 0.06224163470157415,
+    "brier": 0.09942096893665904
+  },
+  "2023-2024 reconstructed validation Rating baseline": {
+    "auc": 0.7729908656019957,
+    "ap": 0.047782374835454576,
+    "brier": 0.02102935740717875
+  },
+  "2024-2025 reserved evaluation Logistic": {
+    "auc": 0.8276186873071112,
+    "ap": 0.11613419979995594,
+    "brier": 0.15901382441541026
+  },
+  "2024-2025 reserved evaluation Random forest": {
+    "auc": 0.8372765664962465,
+    "ap": 0.14072146660688714,
+    "brier": 0.09798370946973703
+  },
+  "2024-2025 reserved evaluation Rating baseline": {
+    "auc": 0.8106410773006072,
+    "ap": 0.10436405423970939,
+    "brier": 0.03707563010727867
+  },
+  "2024-2025 reserved evaluation calibration": {
+    "raw_mean": 0.2964858405949929,
+    "calibrated_mean": 0.021548949095046704,
+    "observed": 0.04050263659822731,
+    "raw_brier": 0.15901382441541026,
+    "calibrated_brier": 0.0377366674120321,
+    "constant_training_brier": 0.03903878902885857,
+    "slope": 0.6387732477342501
+  },
+  "paired_capture_difference_20pct": {
+    "difference": 35,
+    "bootstrap95": [
+      10.975000000000001,
+      59.0
+    ],
+    "meaning": "conditional fixed-list case bootstrap; excludes model and year-to-year uncertainty"
+  },
+  "forest_calibration": {
+    "method": "Random forest",
+    "raw_brier": 0.09798370946973703,
+    "calibrated_brier": 0.03736194137356542,
+    "mean_predicted": 0.02193219296380312,
+    "observed": 0.04050263659822731,
+    "calibration_slope": 0.7980517966207428
+  },
+  "no_change_baseline": {
+    "accuracy": 0.9594973634017727,
+    "decline_recall": 0.0,
+    "note": "Predict no category decline for every record; accuracy is misleading for a rare outcome"
+  },
+  "separately_trained_rating_decline_model": {
+    "reviewed": 1783,
+    "captured": 230,
+    "rating_declines": 725,
+    "recall": 0.31724137931034485,
+    "note": "Fixed sensitivity specification; no tuning; weighted scores not calibrated"
+  },
+  "2021-2022 rolling check Logistic": {
+    "auc": 0.7655757744460844,
+    "ap": 0.06193069290230623,
+    "brier": 0.1580190105827837
+  },
+  "2021-2022 rolling check Random forest": {
+    "auc": 0.7629046475396394,
+    "ap": 0.05217436198357655,
+    "brier": 0.1102696302931702
+  },
+  "2021-2022 rolling check Rating baseline": {
+    "auc": 0.7817813662532259,
+    "ap": 0.056717731592492264,
+    "brier": 0.0238384119468882
+  },
+  "2022-2023 rolling check Logistic": {
+    "auc": 0.8164046429620923,
+    "ap": 0.0792969379609091,
+    "brier": 0.16749235174066043
+  },
+  "2022-2023 rolling check Random forest": {
+    "auc": 0.8293837370387473,
+    "ap": 0.0878982705694777,
+    "brier": 0.10466034718115903
+  },
+  "2022-2023 rolling check Rating baseline": {
+    "auc": 0.7732574898898731,
+    "ap": 0.042310863244769015,
+    "brier": 0.018174975442762833
+  },
+  "data": {
+    "bridge_year_rows": 53524,
+    "matched": 44252,
+    "declines": 1275,
+    "rating7_records": 14282,
+    "rating7_declines": 1052,
+    "rating_declines": 2284,
+    "rows_by_year": {
+      "2020": 8829,
+      "2021": 8869,
+      "2022": 8917,
+      "2023": 8954,
+      "2024": 8965,
+      "2025": 8990
+    },
+    "unique_structures": 9140,
+    "condition_disagreement": 0
+  },
+  "sensitivity_final": {
+    "rating_declines": 725,
+    "category_declines": 361
+  }
+}

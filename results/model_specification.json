@@ -1,0 +1,35 @@
+{
+  "numeric": [
+    "LOWEST_RATING",
+    "DECK_COND_058",
+    "SUPERSTRUCTURE_COND_059",
+    "SUBSTRUCTURE_COND_060",
+    "CULVERT_COND_062",
+    "age",
+    "reconstruction_age",
+    "log_adt",
+    "PERCENT_ADT_TRUCK_109",
+    "STRUCTURE_LEN_MT_049",
+    "DECK_AREA",
+    "INSPECT_FREQ_MONTHS_091"
+  ],
+  "categorical": [
+    "BRIDGE_CONDITION",
+    "HIGHWAY_DISTRICT_002",
+    "OWNER_022",
+    "FUNCTIONAL_CLASS_026",
+    "STRUCTURE_KIND_043A",
+    "STRUCTURE_TYPE_043B",
+    "WATERWAY_EVAL_071",
+    "SCOUR_CRITICAL_113"
+  ],
+  "training": "2020-2021 through 2022-2023",
+  "validation_and_sigmoid_calibration": "2023-2024",
+  "reserved_evaluation": "2024-2025",
+  "primary_capacity": 0.2,
+  "logistic": "L2 C=1 balanced max_iter=3000",
+  "random_forest": "300 trees min_samples_leaf=20 max_features=sqrt balanced_subsample seed=692",
+  "tie_break": "SHA256 structure ID ascending",
+  "baseline": "training decline rate by current lowest rating, with fixed hash tie break",
+  "caveat": "2024-2025 outcomes previously explored; original Week4 code unavailable"
+}
