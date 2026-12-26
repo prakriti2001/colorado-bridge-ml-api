@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: colorado-bridge-ml-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass

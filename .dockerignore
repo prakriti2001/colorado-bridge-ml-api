@@ -1,0 +1,10 @@
+**
+!requirements.txt
+!requirements-api.txt
+!bridge_api/
+!bridge_api/*.py
+!src/
+!src/bridge_features.py
+!results/
+!results/models/
+!results/models/logistic.joblib

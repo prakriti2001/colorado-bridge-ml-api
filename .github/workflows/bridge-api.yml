@@ -1,0 +1,44 @@
+name: Bridge API validation and releases
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: Test API and smoke-test container
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-api.txt
+      - run: python -m pip install -r requirements-api.txt
+      - run: python -m unittest discover -s tests -v
+      - run: docker build -t bridge-api:ci .
+      - name: Smoke-test container
+        run: |
+          docker run -d --name bridge-api -p 127.0.0.1:8000:8000 -e BRIDGE_RELEASE="$GITHUB_SHA" bridge-api:ci
+          trap 'docker logs bridge-api; docker rm -f bridge-api' EXIT
+          python -m bridge_api.smoke --expected-release "$GITHUB_SHA"
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Create GitHub release for the tested tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes
+          fi

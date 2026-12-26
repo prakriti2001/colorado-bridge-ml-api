@@ -1,5 +1,7 @@
 """Serve the saved logistic model using the original feature transformations."""
 from contextlib import asynccontextmanager
+import os
+from time import perf_counter
 from pathlib import Path
 from typing import Annotated, Literal
 
@@ -68,10 +70,48 @@ class Prediction(BaseModel):
 async def lifespan(app: FastAPI):
     # Load only the existing model artifact supplied with this project.
     app.state.bundle = joblib.load(MODEL_PATH)
+    app.state.prediction_metrics = {"requests": 0, "client_errors": 0, "server_errors": 0, "duration_ms_sum": 0.0}
+    app.state.release = os.getenv("BRIDGE_RELEASE") or os.getenv("RENDER_GIT_COMMIT") or "local"
     yield
 
 
 app = FastAPI(title="Colorado Bridge Deterioration API", version="1.0.0", lifespan=lifespan)
+
+
+@app.middleware("http")
+async def observe_predictions(request: Request, call_next):
+    if request.method != "POST" or request.url.path != "/predict":
+        return await call_next(request)
+    started = perf_counter()
+    status = 500
+    try:
+        response = await call_next(request)
+        status = response.status_code
+        return response
+    finally:
+        metrics = request.app.state.prediction_metrics
+        metrics["requests"] += 1
+        metrics["client_errors"] += 400 <= status < 500
+        metrics["server_errors"] += status >= 500
+        metrics["duration_ms_sum"] += (perf_counter() - started) * 1000
+
+
+@app.get("/version")
+def version(request: Request):
+    return {"release": request.app.state.release}
+
+
+@app.get("/metrics")
+async def metrics(request: Request):
+    snapshot = dict(request.app.state.prediction_metrics)
+    count = snapshot["requests"]
+    return {
+        "release": request.app.state.release,
+        "prediction_requests": count,
+        "client_errors": snapshot["client_errors"],
+        "server_errors": snapshot["server_errors"],
+        "mean_handler_ms": round(snapshot["duration_ms_sum"] / count, 3) if count else None,
+    }
 
 
 @app.get("/health")

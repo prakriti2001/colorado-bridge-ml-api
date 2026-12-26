@@ -1,0 +1,34 @@
+{
+  "scope": "local process restart; no hosted deployment",
+  "previous": {
+    "release": "previous",
+    "health": 200,
+    "prediction": 200,
+    "invalid_request": 422,
+    "score": 0.14722022682836086,
+    "start_to_verified_http_seconds": 3.201
+  },
+  "candidate": {
+    "release": "candidate-local",
+    "health": 200,
+    "prediction": 200,
+    "invalid_request": 422,
+    "score": 0.14722022682836086,
+    "start_to_verified_http_seconds": 4.084,
+    "monitoring": {
+      "release": "candidate-local",
+      "prediction_requests": 2,
+      "client_errors": 1,
+      "server_errors": 0,
+      "mean_handler_ms": 15.433
+    }
+  },
+  "rollback": {
+    "release": "previous",
+    "health": 200,
+    "prediction": 200,
+    "invalid_request": 422,
+    "score": 0.14722022682836086,
+    "start_to_verified_http_seconds": 2.058
+  }
+}
